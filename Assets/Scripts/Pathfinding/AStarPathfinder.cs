@@ -26,6 +26,10 @@ public class AStarPathfinder : MonoBehaviour
     /// <summary>The most recently calculated route, from start to target.</summary>
     public IReadOnlyList<GridNode> CurrentPath => path;
     public bool HasPath { get; private set; }
+    public int OrthogonalCost => orthogonalCost;
+    public int DiagonalCost => diagonalCost;
+    /// <summary>Total configured movement cost of the most recent successful request.</summary>
+    public int LastPathCost { get; private set; }
     /// <summary>The clear outcome of the most recent path request.</summary>
     public PathSearchStatus LastSearchStatus { get; private set; } = PathSearchStatus.NotRun;
 
@@ -85,6 +89,7 @@ public class AStarPathfinder : MonoBehaviour
 
         results.Clear();
         HasPath = false;
+        LastPathCost = 0;
         LastSearchStatus = PathSearchStatus.NotRun;
         GridNode startNode = grid.GetNode(start);
         GridNode targetNode = grid.GetNode(target);
@@ -110,6 +115,7 @@ public class AStarPathfinder : MonoBehaviour
                 BuildPath(startNode, targetNode, results);
                 HasPath = true;
                 LastSearchStatus = PathSearchStatus.Success;
+                LastPathCost = targetNode.GCost;
                 Debug.Log($"A* path found: {results.Count} nodes. Aim at a cell and press P to change it, or R to recalculate.");
                 return true;
             }
