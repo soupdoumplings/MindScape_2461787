@@ -52,6 +52,8 @@ MonoBehaviour:
   startCell: {x: 0, y: 0, z: 0}
   targetCell: {x: 7, y: 0, z: 7}
   allowDiagonalMovement: 0
+  orthogonalCost: 10
+  diagonalCost: 14
 --- !u!1 &2000
 GameObject:
   m_ObjectHideFlags: 0

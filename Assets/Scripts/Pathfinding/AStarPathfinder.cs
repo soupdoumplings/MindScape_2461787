@@ -8,6 +8,9 @@ public class AStarPathfinder : MonoBehaviour
     [SerializeField] private Vector3Int startCell = new Vector3Int(0, 0, 0);
     [SerializeField] private Vector3Int targetCell = new Vector3Int(7, 0, 7);
     [SerializeField] private bool allowDiagonalMovement;
+    [Header("Movement Costs")]
+    [SerializeField, Min(1)] private int orthogonalCost = 10;
+    [SerializeField, Min(1)] private int diagonalCost = 14;
 
     private Grid3D grid;
     private readonly List<GridNode> path = new List<GridNode>();
@@ -138,7 +141,17 @@ public class AStarPathfinder : MonoBehaviour
 
         for (int i = 0; i < directions.GetLength(0); i++)
         {
-            Vector3Int position = node.GridPosition + new Vector3Int(directions[i, 0], 0, directions[i, 1]);
+            int x = directions[i, 0];
+            int z = directions[i, 1];
+            Vector3Int position = node.GridPosition + new Vector3Int(x, 0, z);
+
+            // A diagonal is only legal when neither side cell is blocked.
+            // This prevents paths from passing through the corner of an obstacle.
+            if (x != 0 && z != 0 &&
+                (!grid.IsWalkable(node.GridPosition + new Vector3Int(x, 0, 0)) ||
+                 !grid.IsWalkable(node.GridPosition + new Vector3Int(0, 0, z))))
+                continue;
+
             GridNode neighbour = grid.GetNode(position);
             if (neighbour != null)
                 yield return neighbour;
@@ -158,7 +171,15 @@ public class AStarPathfinder : MonoBehaviour
     {
         int dx = Mathf.Abs(a.GridPosition.x - b.GridPosition.x);
         int dz = Mathf.Abs(a.GridPosition.z - b.GridPosition.z);
-        return allowDiagonalMovement ? 14 * Mathf.Min(dx, dz) + 10 * Mathf.Abs(dx - dz) : 10 * (dx + dz);
+        return allowDiagonalMovement
+            ? diagonalCost * Mathf.Min(dx, dz) + orthogonalCost * Mathf.Abs(dx - dz)
+            : orthogonalCost * (dx + dz);
+    }
+
+    private void OnValidate()
+    {
+        orthogonalCost = Mathf.Max(1, orthogonalCost);
+        diagonalCost = Mathf.Max(1, diagonalCost);
     }
 
     private static void BuildPath(GridNode start, GridNode end, List<GridNode> results)
