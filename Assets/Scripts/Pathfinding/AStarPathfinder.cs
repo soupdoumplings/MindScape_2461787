@@ -5,6 +5,14 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(Grid3D))]
 public class AStarPathfinder : MonoBehaviour
 {
+    public enum PathSearchStatus
+    {
+        NotRun,
+        Success,
+        InvalidEndpoint,
+        NoPath
+    }
+
     [SerializeField] private Vector3Int startCell = new Vector3Int(0, 0, 0);
     [SerializeField] private Vector3Int targetCell = new Vector3Int(7, 0, 7);
     [SerializeField] private bool allowDiagonalMovement;
@@ -18,6 +26,8 @@ public class AStarPathfinder : MonoBehaviour
     /// <summary>The most recently calculated route, from start to target.</summary>
     public IReadOnlyList<GridNode> CurrentPath => path;
     public bool HasPath { get; private set; }
+    /// <summary>The clear outcome of the most recent path request.</summary>
+    public PathSearchStatus LastSearchStatus { get; private set; } = PathSearchStatus.NotRun;
 
     private void Start()
     {
@@ -75,11 +85,13 @@ public class AStarPathfinder : MonoBehaviour
 
         results.Clear();
         HasPath = false;
+        LastSearchStatus = PathSearchStatus.NotRun;
         GridNode startNode = grid.GetNode(start);
         GridNode targetNode = grid.GetNode(target);
 
         if (startNode == null || targetNode == null || !startNode.IsWalkable || !targetNode.IsWalkable)
         {
+            LastSearchStatus = PathSearchStatus.InvalidEndpoint;
             Debug.LogWarning("A* needs walkable start and target cells.");
             return false;
         }
@@ -97,6 +109,7 @@ public class AStarPathfinder : MonoBehaviour
             {
                 BuildPath(startNode, targetNode, results);
                 HasPath = true;
+                LastSearchStatus = PathSearchStatus.Success;
                 Debug.Log($"A* path found: {results.Count} nodes. Aim at a cell and press P to change it, or R to recalculate.");
                 return true;
             }
@@ -121,7 +134,8 @@ public class AStarPathfinder : MonoBehaviour
             }
         }
 
-        Debug.LogWarning("A* could not find a route. Keep at least one gap between obstacles.");
+        LastSearchStatus = PathSearchStatus.NoPath;
+        Debug.LogWarning("A* no-path result: the target cannot be reached from the start with the current blocked cells.");
         return false;
     }
 
@@ -129,8 +143,9 @@ public class AStarPathfinder : MonoBehaviour
     {
         Vector3Int size = grid.GridSize;
         for (int x = 0; x < size.x; x++)
-            for (int z = 0; z < size.z; z++)
-                grid.GetNode(new Vector3Int(x, 0, z))?.ResetCosts();
+            for (int y = 0; y < size.y; y++)
+                for (int z = 0; z < size.z; z++)
+                    grid.GetNode(new Vector3Int(x, y, z))?.ResetCosts();
     }
 
     private IEnumerable<GridNode> GetNeighbours(GridNode node)

@@ -33,11 +33,13 @@ MonoBehaviour:
   depth: 8
   cellSize: 1
   blockedCells:
+  - {x: 3, y: 0, z: 0}
   - {x: 3, y: 0, z: 1}
   - {x: 3, y: 0, z: 2}
   - {x: 3, y: 0, z: 3}
   - {x: 3, y: 0, z: 5}
   - {x: 3, y: 0, z: 6}
+  - {x: 3, y: 0, z: 7}
   cubeHeight: 0.1
   showGridGizmos: 1
   showCoordinates: 1
