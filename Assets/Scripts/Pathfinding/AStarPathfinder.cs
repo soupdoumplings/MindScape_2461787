@@ -12,6 +12,10 @@ public class AStarPathfinder : MonoBehaviour
     private Grid3D grid;
     private readonly List<GridNode> path = new List<GridNode>();
 
+    /// <summary>The most recently calculated route, from start to target.</summary>
+    public IReadOnlyList<GridNode> CurrentPath => path;
+    public bool HasPath { get; private set; }
+
     private void Start()
     {
         grid = GetComponent<Grid3D>();
@@ -54,17 +58,27 @@ public class AStarPathfinder : MonoBehaviour
 
     public void FindPath()
     {
+        TryFindPath(startCell, targetCell, path);
+    }
+
+    /// <summary>
+    /// Finds a route between two walkable cells. The supplied list is cleared before results are added.
+    /// Returns false when either endpoint is invalid or no route exists.
+    /// </summary>
+    public bool TryFindPath(Vector3Int start, Vector3Int target, List<GridNode> results)
+    {
         if (grid == null)
             grid = GetComponent<Grid3D>();
 
-        path.Clear();
-        GridNode startNode = grid.GetNode(startCell);
-        GridNode targetNode = grid.GetNode(targetCell);
+        results.Clear();
+        HasPath = false;
+        GridNode startNode = grid.GetNode(start);
+        GridNode targetNode = grid.GetNode(target);
 
         if (startNode == null || targetNode == null || !startNode.IsWalkable || !targetNode.IsWalkable)
         {
             Debug.LogWarning("A* needs walkable start and target cells.");
-            return;
+            return false;
         }
 
         ResetNodes();
@@ -78,9 +92,10 @@ public class AStarPathfinder : MonoBehaviour
             GridNode current = GetLowestCostNode(openSet);
             if (current == targetNode)
             {
-                BuildPath(startNode, targetNode);
-                Debug.Log($"A* path found: {path.Count} nodes. Aim at a cell and press P to change it, or R to recalculate.");
-                return;
+                BuildPath(startNode, targetNode, results);
+                HasPath = true;
+                Debug.Log($"A* path found: {results.Count} nodes. Aim at a cell and press P to change it, or R to recalculate.");
+                return true;
             }
 
             openSet.Remove(current);
@@ -104,6 +119,7 @@ public class AStarPathfinder : MonoBehaviour
         }
 
         Debug.LogWarning("A* could not find a route. Keep at least one gap between obstacles.");
+        return false;
     }
 
     private void ResetNodes()
@@ -145,12 +161,12 @@ public class AStarPathfinder : MonoBehaviour
         return allowDiagonalMovement ? 14 * Mathf.Min(dx, dz) + 10 * Mathf.Abs(dx - dz) : 10 * (dx + dz);
     }
 
-    private void BuildPath(GridNode start, GridNode end)
+    private static void BuildPath(GridNode start, GridNode end, List<GridNode> results)
     {
         for (GridNode current = end; current != start; current = current.Parent)
-            path.Add(current);
-        path.Add(start);
-        path.Reverse();
+            results.Add(current);
+        results.Add(start);
+        results.Reverse();
     }
 
     private void OnDrawGizmos()
