@@ -28,6 +28,7 @@ public class AStarPathfindingTestRunner : MonoBehaviour
         bool routeFound = pathfinder.TryFindPath(StartCell, TargetCell, route);
         bool routeIsValid = routeFound && IsValidWalkableRoute(route);
         bool costIsCorrect = pathfinder.LastPathCost == (route.Count - 1) * pathfinder.OrthogonalCost;
+        LogRouteCalculation(route);
 
         // The barrier is complete once its single gate closes, so no route can exist.
         grid.SetWalkable(Gate, false);
@@ -40,6 +41,26 @@ public class AStarPathfindingTestRunner : MonoBehaviour
             Debug.Log("[A* Test] PASS: valid route, blocked-cell avoidance, movement cost, and no-path result verified.");
         else
             Debug.LogError($"[A* Test] FAILED: routeValid={routeIsValid}, costCorrect={costIsCorrect}, noRoute={noRouteFound}, noPathStatus={noPathIsReported}.");
+    }
+
+    private void LogRouteCalculation(List<GridNode> route)
+    {
+        if (route.Count == 0)
+        {
+            Debug.Log("[A* Calculation] No route was produced.");
+            return;
+        }
+
+        Debug.Log($"[A* Calculation] Route has {route.Count} nodes and costs {pathfinder.LastPathCost}. " +
+                  $"Orthogonal movement costs {pathfinder.OrthogonalCost} per cell.");
+
+        for (int index = 0; index < route.Count; index++)
+        {
+            GridNode node = route[index];
+            string parent = node.Parent == null ? "none" : node.Parent.GridPosition.ToString();
+            Debug.Log($"[A* Calculation] Step {index}: cell {node.GridPosition}, " +
+                      $"G={node.GCost}, H={node.HCost}, F={node.FCost}, parent={parent}.");
+        }
     }
 
     private bool IsValidWalkableRoute(List<GridNode> route)
