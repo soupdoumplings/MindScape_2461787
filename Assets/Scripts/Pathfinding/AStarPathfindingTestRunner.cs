@@ -9,8 +9,8 @@ using UnityEngine;
 [RequireComponent(typeof(Grid3D), typeof(AStarPathfinder))]
 public class AStarPathfindingTestRunner : MonoBehaviour
 {
-    private static readonly Vector3Int Start = new Vector3Int(0, 0, 0);
-    private static readonly Vector3Int Target = new Vector3Int(7, 0, 7);
+    private static readonly Vector3Int StartCell = new Vector3Int(0, 0, 0);
+    private static readonly Vector3Int TargetCell = new Vector3Int(7, 0, 7);
     private static readonly Vector3Int Gate = new Vector3Int(3, 0, 4);
 
     private Grid3D grid;
@@ -25,13 +25,13 @@ public class AStarPathfindingTestRunner : MonoBehaviour
         pathfinder = GetComponent<AStarPathfinder>();
 
         List<GridNode> route = new List<GridNode>();
-        bool routeFound = pathfinder.TryFindPath(Start, Target, route);
+        bool routeFound = pathfinder.TryFindPath(StartCell, TargetCell, route);
         bool routeIsValid = routeFound && IsValidWalkableRoute(route);
         bool costIsCorrect = pathfinder.LastPathCost == (route.Count - 1) * pathfinder.OrthogonalCost;
 
         // The barrier is complete once its single gate closes, so no route can exist.
         grid.SetWalkable(Gate, false);
-        bool noRouteFound = !pathfinder.TryFindPath(Start, Target, route);
+        bool noRouteFound = !pathfinder.TryFindPath(StartCell, TargetCell, route);
         bool noPathIsReported = pathfinder.LastSearchStatus == AStarPathfinder.PathSearchStatus.NoPath;
         grid.SetWalkable(Gate, true);
         pathfinder.FindPath();
@@ -44,7 +44,7 @@ public class AStarPathfindingTestRunner : MonoBehaviour
 
     private bool IsValidWalkableRoute(List<GridNode> route)
     {
-        if (route.Count < 2 || route[0].GridPosition != Start || route[route.Count - 1].GridPosition != Target)
+        if (route.Count < 2 || route[0].GridPosition != StartCell || route[route.Count - 1].GridPosition != TargetCell)
             return false;
 
         for (int index = 0; index < route.Count; index++)
