@@ -17,6 +17,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Features/AStarPathfindingTest.unity
     guid: 62c8d9e0f1a24b3c8d7e6f5a4b3c2d1e
+  - enabled: 1
+    path: Assets/Scenes/Features/PathDebugDisplayTest.unity
+    guid: f60718293a4b5c6d7e8f9012a3b4c5d6
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

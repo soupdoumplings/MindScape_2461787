@@ -32,6 +32,8 @@ public class AStarPathfinder : MonoBehaviour
     public int LastPathCost { get; private set; }
     /// <summary>The clear outcome of the most recent path request.</summary>
     public PathSearchStatus LastSearchStatus { get; private set; } = PathSearchStatus.NotRun;
+    /// <summary>Raised whenever the path used by this component is recalculated.</summary>
+    public event System.Action<IReadOnlyList<GridNode>> PathChanged;
 
     private void Start()
     {
@@ -76,6 +78,7 @@ public class AStarPathfinder : MonoBehaviour
     public void FindPath()
     {
         TryFindPath(startCell, targetCell, path);
+        PathChanged?.Invoke(path);
     }
 
     /// <summary>
