@@ -41,5 +41,8 @@ public sealed class ObstaclePathfindingTestRunner : MonoBehaviour
             Debug.Log("[Obstacle Test] PASS: closing the course gate returns the expected NoPath result.");
         else
             Debug.LogError("[Obstacle Test] FAILED: closing the course gate did not return NoPath.");
+
+        if (routeAvoidsBlockedCells && unreachableTargetHandled)
+            Debug.Log("[Obstacle Test] SUMMARY PASS: representative 10x10 Starter Assets obstacle grid passed all pathfinding checks.");
     }
 }
