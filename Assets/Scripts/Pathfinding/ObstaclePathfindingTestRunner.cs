@@ -6,6 +6,8 @@ using UnityEngine;
 [RequireComponent(typeof(Grid3D), typeof(AStarPathfinder))]
 public sealed class ObstaclePathfindingTestRunner : MonoBehaviour
 {
+    private static readonly Vector3Int CourseGate = new Vector3Int(3, 0, 4);
+
     private Grid3D grid;
     private AStarPathfinder pathfinder;
 
@@ -26,5 +28,18 @@ public sealed class ObstaclePathfindingTestRunner : MonoBehaviour
             Debug.Log($"[Obstacle Test] PASS: {route.Count} route nodes avoid all {grid.BlockedCellCount} Starter Assets obstacles.");
         else
             Debug.LogError("[Obstacle Test] FAILED: route is missing or includes a blocked obstacle cell.");
+
+        // This completes the first wall. A* must return its explicit no-path result.
+        grid.SetWalkable(CourseGate, false);
+        pathfinder.FindPath();
+        bool unreachableTargetHandled = !pathfinder.HasPath &&
+                                       pathfinder.LastSearchStatus == AStarPathfinder.PathSearchStatus.NoPath;
+        grid.SetWalkable(CourseGate, true);
+        pathfinder.FindPath();
+
+        if (unreachableTargetHandled)
+            Debug.Log("[Obstacle Test] PASS: closing the course gate returns the expected NoPath result.");
+        else
+            Debug.LogError("[Obstacle Test] FAILED: closing the course gate did not return NoPath.");
     }
 }
