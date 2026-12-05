@@ -17,6 +17,8 @@ public sealed class PathDebugDisplay : MonoBehaviour
     private LineRenderer routeLine;
     private Material routeMaterial;
     private readonly List<GameObject> nodeMarkers = new List<GameObject>();
+    private int refreshCount;
+    private int displayedNodeCount;
 
     private void Awake()
     {
@@ -69,6 +71,8 @@ public sealed class PathDebugDisplay : MonoBehaviour
     private void RefreshRoute(IReadOnlyList<GridNode> route)
     {
         routeLine.positionCount = route == null ? 0 : route.Count;
+        refreshCount++;
+        displayedNodeCount = route == null ? 0 : route.Count;
         if (route == null)
             return;
 
@@ -110,5 +114,13 @@ public sealed class PathDebugDisplay : MonoBehaviour
         properties.SetColor("_Color", nodeColor);
         markerRenderer.SetPropertyBlock(properties);
         return marker;
+    }
+
+    private void OnGUI()
+    {
+        GUI.Box(new Rect(20f, 20f, 360f, 92f), "Path Debug Display");
+        GUI.Label(new Rect(38f, 50f, 330f, 20f), $"Route: {pathfinder.LastSearchStatus}  |  Nodes: {displayedNodeCount}");
+        GUI.Label(new Rect(38f, 72f, 330f, 20f), $"Display refreshes: {refreshCount}");
+        GUI.Label(new Rect(38f, 94f, 330f, 20f), "P: toggle aimed cell   R: recalculate");
     }
 }
