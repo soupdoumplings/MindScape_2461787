@@ -15,6 +15,7 @@ public class Grid3D : MonoBehaviour
 
     [Header("Visual Settings")]
     [SerializeField] private float cubeHeight = 0.1f;
+    [SerializeField] private bool renderCellMeshes = true;
 
     [SerializeField] private bool showGridGizmos = true;
     [SerializeField] private bool showCoordinates = true;
@@ -29,7 +30,8 @@ public class Grid3D : MonoBehaviour
 
     private void Start()
     {
-        CreateGridVisuals();
+        if (renderCellMeshes)
+            CreateGridVisuals();
     }
 
     public Vector3Int GridSize => new Vector3Int(width, height, depth);
@@ -59,7 +61,8 @@ public class Grid3D : MonoBehaviour
             blockedLookup.Add(position);
 
         blockedCells = new List<Vector3Int>(blockedLookup).ToArray();
-        CreateGridVisuals();
+        if (renderCellMeshes)
+            CreateGridVisuals();
         WalkabilityChanged?.Invoke(position, walkable);
     }
 
