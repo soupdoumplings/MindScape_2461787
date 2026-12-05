@@ -66,8 +66,10 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   routeColor: {r: 0, g: 1, b: 1, a: 1}
+  nodeColor: {r: 1, g: 0.92, b: 0, a: 1}
   lineWidth: 0.08
   heightAboveGrid: 0.18
+  nodeMarkerSize: 0.16
 --- !u!1 &2000
 GameObject:
   m_ObjectHideFlags: 0

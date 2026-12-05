@@ -8,12 +8,15 @@ using UnityEngine;
 public sealed class PathDebugDisplay : MonoBehaviour
 {
     [SerializeField] private Color routeColor = Color.cyan;
+    [SerializeField] private Color nodeColor = Color.yellow;
     [SerializeField, Min(0.01f)] private float lineWidth = 0.08f;
     [SerializeField, Min(0f)] private float heightAboveGrid = 0.18f;
+    [SerializeField, Min(0.01f)] private float nodeMarkerSize = 0.16f;
 
     private AStarPathfinder pathfinder;
     private LineRenderer routeLine;
     private Material routeMaterial;
+    private readonly List<GameObject> nodeMarkers = new List<GameObject>();
 
     private void Awake()
     {
@@ -57,6 +60,10 @@ public sealed class PathDebugDisplay : MonoBehaviour
     {
         if (routeMaterial != null)
             Destroy(routeMaterial);
+
+        foreach (GameObject marker in nodeMarkers)
+            if (marker != null)
+                Destroy(marker);
     }
 
     private void RefreshRoute(IReadOnlyList<GridNode> route)
@@ -67,5 +74,41 @@ public sealed class PathDebugDisplay : MonoBehaviour
 
         for (int index = 0; index < route.Count; index++)
             routeLine.SetPosition(index, route[index].WorldPosition + Vector3.up * heightAboveGrid);
+
+        RefreshNodeMarkers(route);
+    }
+
+    private void RefreshNodeMarkers(IReadOnlyList<GridNode> route)
+    {
+        while (nodeMarkers.Count < route.Count)
+            nodeMarkers.Add(CreateNodeMarker(nodeMarkers.Count));
+
+        for (int index = 0; index < nodeMarkers.Count; index++)
+        {
+            bool isPartOfRoute = index < route.Count;
+            GameObject marker = nodeMarkers[index];
+            marker.SetActive(isPartOfRoute);
+            if (isPartOfRoute)
+                marker.transform.position = route[index].WorldPosition + Vector3.up * heightAboveGrid;
+        }
+    }
+
+    private GameObject CreateNodeMarker(int index)
+    {
+        GameObject marker = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+        marker.name = $"Path Node {index}";
+        marker.transform.SetParent(transform, false);
+        marker.transform.localScale = Vector3.one * nodeMarkerSize;
+
+        Collider markerCollider = marker.GetComponent<Collider>();
+        if (markerCollider != null)
+            Destroy(markerCollider);
+
+        Renderer markerRenderer = marker.GetComponent<Renderer>();
+        MaterialPropertyBlock properties = new MaterialPropertyBlock();
+        properties.SetColor("_BaseColor", nodeColor);
+        properties.SetColor("_Color", nodeColor);
+        markerRenderer.SetPropertyBlock(properties);
+        return marker;
     }
 }
