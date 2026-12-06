@@ -20,7 +20,7 @@ public class SpectatorFreeCamera : MonoBehaviour
     private void Start()
     {
         if (startActive && !freeCameraActive)
-            ToggleFreeCamera();
+            ActivateTestCamera();
     }
 
     private void Update()
@@ -83,9 +83,18 @@ public class SpectatorFreeCamera : MonoBehaviour
         }
     }
 
+    private void ActivateTestCamera()
+    {
+        freeCameraActive = true;
+        Vector3 euler = transform.eulerAngles;
+        pitch = euler.x > 180f ? euler.x - 360f : euler.x;
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+    }
+
     private void UpdateLook()
     {
-        if (Mouse.current == null)
+        if (Mouse.current == null || !Mouse.current.rightButton.isPressed)
             return;
 
         Vector2 look = Mouse.current.delta.ReadValue() * lookSensitivity;
@@ -116,7 +125,7 @@ public class SpectatorFreeCamera : MonoBehaviour
             return;
 
         GUI.Box(new Rect(20f, Screen.height - 88f, 420f, 68f), "Test Scene Camera");
-        GUI.Label(new Rect(38f, Screen.height - 62f, 390f, 20f), "WASD move | Mouse look | Q/E down/up | Shift boost");
-        GUI.Label(new Rect(38f, Screen.height - 40f, 390f, 20f), "P toggles a cell | R recalculates | Esc returns to Main Menu.");
+        GUI.Label(new Rect(38f, Screen.height - 62f, 390f, 20f), "WASD move | Hold right mouse to look | Q/E up/down");
+        GUI.Label(new Rect(38f, Screen.height - 40f, 390f, 20f), "Left-click a cell to toggle | R recalculate | Esc menu.");
     }
 }

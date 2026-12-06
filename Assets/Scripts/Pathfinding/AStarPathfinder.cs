@@ -48,14 +48,37 @@ public class AStarPathfinder : MonoBehaviour
 
         if (Keyboard.current != null && Keyboard.current.pKey.wasPressedThisFrame)
             ToggleAimedCell();
+
+        if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
+            ToggleClickedCell();
     }
 
     private void ToggleAimedCell()
     {
         Camera camera = Camera.main;
-        if (camera == null || !Physics.Raycast(camera.transform.position, camera.transform.forward, out RaycastHit hit, 100f))
+        if (camera == null)
         {
-            Debug.LogWarning("Aim at a grid cell before pressing P.");
+            Debug.LogWarning("No main camera is available for pathfinding selection.");
+            return;
+        }
+
+        ToggleCellFromRay(new Ray(camera.transform.position, camera.transform.forward));
+    }
+
+    private void ToggleClickedCell()
+    {
+        Camera camera = Camera.main;
+        if (camera == null)
+            return;
+
+        ToggleCellFromRay(camera.ScreenPointToRay(Mouse.current.position.ReadValue()));
+    }
+
+    private void ToggleCellFromRay(Ray ray)
+    {
+        if (!Physics.Raycast(ray, out RaycastHit hit, 100f))
+        {
+            Debug.LogWarning("Click a visible grid cell or obstacle to toggle it.");
             return;
         }
 

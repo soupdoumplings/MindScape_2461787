@@ -121,6 +121,6 @@ public sealed class PathDebugDisplay : MonoBehaviour
         GUI.Box(new Rect(20f, 20f, 360f, 92f), "Path Debug Display");
         GUI.Label(new Rect(38f, 50f, 330f, 20f), $"Route: {pathfinder.LastSearchStatus}  |  Nodes: {displayedNodeCount}");
         GUI.Label(new Rect(38f, 72f, 330f, 20f), $"Display refreshes: {refreshCount}");
-        GUI.Label(new Rect(38f, 94f, 330f, 20f), "P: toggle aimed cell   R: recalculate");
+        GUI.Label(new Rect(38f, 94f, 330f, 20f), "Left-click: toggle cell   R: recalculate");
     }
 }
