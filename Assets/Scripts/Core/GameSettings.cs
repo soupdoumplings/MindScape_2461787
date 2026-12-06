@@ -28,7 +28,7 @@ public sealed class GameSettings : MonoBehaviour
 
     private void Update()
     {
-        FirstPersonController controller = FindFirstObjectByType<FirstPersonController>();
+        FirstPersonController controller = FindAnyObjectByType<FirstPersonController>();
         if (controller != null)
         {
             if (baseRotationSpeed < 0f) baseRotationSpeed = controller.RotationSpeed;

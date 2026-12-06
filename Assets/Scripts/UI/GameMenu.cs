@@ -46,7 +46,7 @@ public sealed class GameMenu : MonoBehaviour
         {
             GameObject eventSystemObject = new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
             eventSystem = eventSystemObject.GetComponent<EventSystem>();
-            DontDestroy(eventSystemObject);
+            DontDestroyOnLoad(eventSystemObject);
         }
 
         InputSystemUIInputModule inputModule = eventSystem.GetComponent<InputSystemUIInputModule>();

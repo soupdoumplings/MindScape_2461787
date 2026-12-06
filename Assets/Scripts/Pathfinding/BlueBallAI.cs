@@ -26,8 +26,8 @@ public class BlueBallAI : MonoBehaviour
 
     private void Start()
     {
-        player = FindFirstObjectByType<PlayerMotionReader>();
-        grid = FindFirstObjectByType<Grid3D>();
+        player = FindAnyObjectByType<PlayerMotionReader>();
+        grid = FindAnyObjectByType<Grid3D>();
     }
 
     private void FixedUpdate()

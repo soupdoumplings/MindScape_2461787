@@ -47,7 +47,7 @@ public class SpectatorFreeCamera : MonoBehaviour
 
         if (freeCameraActive)
         {
-            PlayerMotionReader player = FindFirstObjectByType<PlayerMotionReader>();
+            PlayerMotionReader player = FindAnyObjectByType<PlayerMotionReader>();
             if (player != null)
             {
                 firstPersonController = player.GetComponent("FirstPersonController") as Behaviour;
