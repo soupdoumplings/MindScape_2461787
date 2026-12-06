@@ -16,6 +16,8 @@ public class AStarPathfinder : MonoBehaviour
     [SerializeField] private Vector3Int startCell = new Vector3Int(0, 0, 0);
     [SerializeField] private Vector3Int targetCell = new Vector3Int(7, 0, 7);
     [SerializeField] private bool allowDiagonalMovement;
+    [Tooltip("Optional camera used for direct cell selection in isolated test scenes.")]
+    [SerializeField] private Camera selectionCamera;
     [Header("Movement Costs")]
     [SerializeField, Min(1)] private int orthogonalCost = 10;
     [SerializeField, Min(1)] private int diagonalCost = 14;
@@ -55,7 +57,7 @@ public class AStarPathfinder : MonoBehaviour
 
     private void ToggleAimedCell()
     {
-        Camera camera = Camera.main;
+        Camera camera = GetSelectionCamera();
         if (camera == null)
         {
             Debug.LogWarning("No main camera is available for pathfinding selection.");
@@ -67,11 +69,22 @@ public class AStarPathfinder : MonoBehaviour
 
     private void ToggleClickedCell()
     {
-        Camera camera = Camera.main;
+        Camera camera = GetSelectionCamera();
         if (camera == null)
             return;
 
         ToggleCellFromRay(camera.ScreenPointToRay(Mouse.current.position.ReadValue()));
+    }
+
+    private Camera GetSelectionCamera()
+    {
+        if (selectionCamera != null)
+            return selectionCamera;
+
+        // Test scenes can be opened directly, without the normal scene bootstrap.
+        // Fall back to the active rendering camera when a camera tag is unavailable.
+        selectionCamera = Camera.main != null ? Camera.main : FindAnyObjectByType<Camera>();
+        return selectionCamera;
     }
 
     private void ToggleCellFromRay(Ray ray)
@@ -142,7 +155,7 @@ public class AStarPathfinder : MonoBehaviour
                 HasPath = true;
                 LastSearchStatus = PathSearchStatus.Success;
                 LastPathCost = targetNode.GCost;
-                Debug.Log($"A* path found: {results.Count} nodes. Aim at a cell and press P to change it, or R to recalculate.");
+                Debug.Log($"A* path found: {results.Count} nodes. Left-click a cell to toggle it, or press R to recalculate.");
                 return true;
             }
 

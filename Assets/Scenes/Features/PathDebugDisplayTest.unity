@@ -55,6 +55,7 @@ MonoBehaviour:
   startCell: {x: 0, y: 0, z: 0}
   targetCell: {x: 7, y: 0, z: 7}
   allowDiagonalMovement: 0
+  selectionCamera: {fileID: 2002}
   orthogonalCost: 10
   diagonalCost: 14
 --- !u!114 &1004
