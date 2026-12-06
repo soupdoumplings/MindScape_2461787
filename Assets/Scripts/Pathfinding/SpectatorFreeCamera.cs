@@ -3,6 +3,8 @@ using UnityEngine.InputSystem;
 
 public class SpectatorFreeCamera : MonoBehaviour
 {
+    [SerializeField] private bool startActive = true;
+    [SerializeField] private bool showHelpOverlay = true;
     [SerializeField] private float moveSpeed = 8f;
     [SerializeField] private float fastMoveMultiplier = 2.5f;
     [SerializeField] private float lookSensitivity = 0.12f;
@@ -14,6 +16,12 @@ public class SpectatorFreeCamera : MonoBehaviour
     private Behaviour firstPersonController;
     private PlayerInput playerInput;
     private float pitch;
+
+    private void Start()
+    {
+        if (startActive && !freeCameraActive)
+            ToggleFreeCamera();
+    }
 
     private void Update()
     {
@@ -94,5 +102,15 @@ public class SpectatorFreeCamera : MonoBehaviour
 
         float speed = moveSpeed * (Keyboard.current.leftShiftKey.isPressed ? fastMoveMultiplier : 1f);
         transform.position += transform.TransformDirection(input.normalized) * speed * Time.unscaledDeltaTime;
+    }
+
+    private void OnGUI()
+    {
+        if (!freeCameraActive || !showHelpOverlay)
+            return;
+
+        GUI.Box(new Rect(20f, Screen.height - 88f, 420f, 68f), "Test Scene Camera");
+        GUI.Label(new Rect(38f, Screen.height - 62f, 390f, 20f), "WASD move | Mouse look | Q/E down/up | Shift boost");
+        GUI.Label(new Rect(38f, Screen.height - 40f, 390f, 20f), "Aim at a cell, then P toggles it; R recalculates A*.");
     }
 }

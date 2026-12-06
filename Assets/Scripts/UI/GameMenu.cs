@@ -7,7 +7,9 @@ using UnityEngine.UI;
 public sealed class GameMenu : MonoBehaviour
 {
     private const string GameplayScene = "SampleGameplay";
-    private const string PathfindingScene = "SamplePathfinding";
+    private const string AStarTestScene = "AStarPathfindingTest";
+    private const string PathDebugTestScene = "PathDebugDisplayTest";
+    private const string ObstacleTestScene = "ObstaclePathfindingTest";
     private Text settingsText;
     private Text volumeValue;
     private Text sensitivityValue;
@@ -60,12 +62,14 @@ public sealed class GameMenu : MonoBehaviour
         panelRect.anchorMax = new Vector2(0f, 1f);
         panelRect.pivot = new Vector2(0f, 1f);
         panelRect.anchoredPosition = new Vector2(32f, -32f);
-        panelRect.sizeDelta = new Vector2(340f, 290f);
+        panelRect.sizeDelta = new Vector2(340f, 410f);
 
         CreateLabel("Mindscape", panel.transform, new Vector2(24f, -24f), 30);
         CreateButton("Play Gameplay", panel.transform, new Vector2(24f, -82f), () => LoadScene(GameplayScene));
-        CreateButton("Pathfinding Test", panel.transform, new Vector2(24f, -148f), () => LoadScene(PathfindingScene));
-        CreateButton("Settings", panel.transform, new Vector2(24f, -214f), ToggleSettings);
+        CreateButton("A* Test", panel.transform, new Vector2(24f, -148f), () => LoadScene(AStarTestScene));
+        CreateButton("Path Debug Test", panel.transform, new Vector2(24f, -214f), () => LoadScene(PathDebugTestScene));
+        CreateButton("Obstacle Test", panel.transform, new Vector2(24f, -280f), () => LoadScene(ObstacleTestScene));
+        CreateButton("Settings", panel.transform, new Vector2(24f, -346f), ToggleSettings);
         CreateSettingsPanel(canvasObject.transform);
     }
 

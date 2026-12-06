@@ -20,6 +20,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Features/PathDebugDisplayTest.unity
     guid: f60718293a4b5c6d7e8f9012a3b4c5d6
+  - enabled: 1
+    path: Assets/Scenes/Features/ObstaclePathfindingTest.unity
+    guid: 18293a4b5c6d7e8f9012a3b4c5d6e7f8
+  - enabled: 1
+    path: Assets/Scenes/UI/MainMenu.unity
+    guid: 4b5c6d7e8f9012a3b4c5d6e7f8091029
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
