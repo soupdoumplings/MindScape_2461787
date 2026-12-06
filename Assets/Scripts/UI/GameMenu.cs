@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
 using UnityEngine.InputSystem.UI;
 using UnityEngine.UI;
 
@@ -15,6 +16,7 @@ public sealed class GameMenu : MonoBehaviour
     private Text sensitivityValue;
     private Text frameRateValue;
     private GameObject settingsPanel;
+    private GameObject menuCanvas;
     private GameSettings settings;
 
     private void Awake()
@@ -28,21 +30,37 @@ public sealed class GameMenu : MonoBehaviour
     private void Start()
     {
         CreateCanvas();
+        SceneManager.activeSceneChanged += OnActiveSceneChanged;
+        UpdateMenuVisibility(SceneManager.GetActiveScene().name);
+    }
+
+    private void OnDestroy()
+    {
+        SceneManager.activeSceneChanged -= OnActiveSceneChanged;
     }
 
     private static void CreateEventSystem()
     {
-        if (FindFirstObjectByType<EventSystem>() != null)
-            return;
+        EventSystem eventSystem = FindAnyObjectByType<EventSystem>();
+        if (eventSystem == null)
+        {
+            GameObject eventSystemObject = new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
+            eventSystem = eventSystemObject.GetComponent<EventSystem>();
+            DontDestroy(eventSystemObject);
+        }
 
-        GameObject eventSystem = new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
-        DontDestroyOnLoad(eventSystem);
+        InputSystemUIInputModule inputModule = eventSystem.GetComponent<InputSystemUIInputModule>();
+        if (inputModule == null)
+            inputModule = eventSystem.gameObject.AddComponent<InputSystemUIInputModule>();
+
+        inputModule.AssignDefaultActions();
     }
 
     private void CreateCanvas()
     {
         GameObject canvasObject = new GameObject("Game Menu", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
         canvasObject.transform.SetParent(transform, false);
+        menuCanvas = canvasObject;
 
         Canvas canvas = canvasObject.GetComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
@@ -71,6 +89,24 @@ public sealed class GameMenu : MonoBehaviour
         CreateButton("Obstacle Test", panel.transform, new Vector2(24f, -280f), () => LoadScene(ObstacleTestScene));
         CreateButton("Settings", panel.transform, new Vector2(24f, -346f), ToggleSettings);
         CreateSettingsPanel(canvasObject.transform);
+    }
+
+    private void OnActiveSceneChanged(Scene _, Scene next)
+    {
+        UpdateMenuVisibility(next.name);
+    }
+
+    private void UpdateMenuVisibility(string sceneName)
+    {
+        bool isMainMenu = sceneName == "MainMenu";
+        if (menuCanvas != null)
+            menuCanvas.SetActive(isMainMenu);
+
+        if (isMainMenu)
+        {
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+        }
     }
 
     private void CreateSettingsPanel(Transform parent)

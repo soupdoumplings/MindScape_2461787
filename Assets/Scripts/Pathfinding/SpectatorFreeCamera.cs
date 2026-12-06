@@ -28,6 +28,12 @@ public class SpectatorFreeCamera : MonoBehaviour
         if (Keyboard.current != null && Keyboard.current.f1Key.wasPressedThisFrame)
             ToggleFreeCamera();
 
+        if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame && GameManager.Instance != null)
+        {
+            GameManager.Instance.LoadScene("MainMenu");
+            return;
+        }
+
         if (!freeCameraActive)
             return;
 
@@ -111,6 +117,6 @@ public class SpectatorFreeCamera : MonoBehaviour
 
         GUI.Box(new Rect(20f, Screen.height - 88f, 420f, 68f), "Test Scene Camera");
         GUI.Label(new Rect(38f, Screen.height - 62f, 390f, 20f), "WASD move | Mouse look | Q/E down/up | Shift boost");
-        GUI.Label(new Rect(38f, Screen.height - 40f, 390f, 20f), "Aim at a cell, then P toggles it; R recalculates A*.");
+        GUI.Label(new Rect(38f, Screen.height - 40f, 390f, 20f), "P toggles a cell | R recalculates | Esc returns to Main Menu.");
     }
 }
