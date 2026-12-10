@@ -14,9 +14,11 @@ public sealed class GridPlayerMover : MonoBehaviour
 
     private bool controllerStickHeld;
     private Vector3 targetWorldPosition;
+    private bool acceptsPlayerInput = true;
 
     public Vector3Int CurrentCell { get; private set; }
     public bool IsMoving { get; private set; }
+    public Vector3 CurrentCellWorldPosition => GetCellPosition(CurrentCell);
     public string LastMoveResult { get; private set; } = "Ready";
 
     private void Awake()
@@ -41,7 +43,7 @@ public sealed class GridPlayerMover : MonoBehaviour
 
     private void Update()
     {
-        if (IsMoving || Time.timeScale <= 0f)
+        if (IsMoving || Time.timeScale <= 0f || !acceptsPlayerInput)
             return;
 
         if (TryReadKeyboardDirection(out MoveDirection keyboardDirection))
@@ -64,6 +66,14 @@ public sealed class GridPlayerMover : MonoBehaviour
 
         StartCoroutine(MoveToCell(destination));
         return true;
+    }
+
+    /// <summary>Temporarily reserves movement for an automated test or scripted sequence.</summary>
+    public void SetPlayerInputEnabled(bool enabled)
+    {
+        acceptsPlayerInput = enabled;
+        if (enabled)
+            controllerStickHeld = false;
     }
 
     private IEnumerator MoveToCell(Vector3Int destination)
