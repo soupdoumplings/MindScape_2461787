@@ -10,11 +10,17 @@ public class PlayerMover : MonoBehaviour
     public Vector3 PlanarVelocity { get; private set; }
     public bool InputEnabled { get; private set; } = true;
     public string ActiveInputDevice { get; private set; } = "None";
+    public float MovementSpeed => movementSpeed;
 
     private void Awake()
     {
         body = GetComponent<Rigidbody>();
         body.freezeRotation = true;
+    }
+
+    private void OnValidate()
+    {
+        movementSpeed = Mathf.Max(0f, movementSpeed);
     }
 
     private void FixedUpdate()
