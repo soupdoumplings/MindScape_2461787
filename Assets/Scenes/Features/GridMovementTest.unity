@@ -50,6 +50,7 @@ GameObject:
   - component: {fileID: 1103}
   - component: {fileID: 1104}
   - component: {fileID: 1105}
+  - component: {fileID: 1106}
   m_Layer: 0
   m_Name: Grid Player
   m_TagString: Untagged
@@ -59,7 +60,7 @@ Transform:
   m_ObjectHideFlags: 0
   m_GameObject: {fileID: 1100}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.5, y: 0.5, z: -2.5}
+  m_LocalPosition: {x: -1.5, y: 0.5, z: -2.5}
   m_LocalScale: {x: 0.65, y: 0.65, z: 0.65}
   m_Children: []
   m_Father: {fileID: 0}
@@ -84,7 +85,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   grid: {fileID: 1002}
-  initialCell: {x: 0, y: 0, z: 0}
+  initialCell: {x: 1, y: 0, z: 0}
   secondsPerCell: 0.16
   controllerThreshold: 0.65
 --- !u!114 &1105
@@ -93,6 +94,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 1100}
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 9012a3b4c5d6e7f80910293a4b5c6d7e, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+--- !u!114 &1106
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 1100}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: b4c5d6e7f8091029384756a1b2c3d4e5f, type: 3}
   m_Name:
   m_EditorClassIdentifier:
 --- !u!1 &2000
