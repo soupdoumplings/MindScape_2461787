@@ -182,6 +182,37 @@ MeshRenderer:
   m_Enabled: 1
   m_Materials:
   - {fileID: 0}
+--- !u!1 &4000
+GameObject:
+  m_ObjectHideFlags: 0
+  m_Component:
+  - component: {fileID: 4001}
+  - component: {fileID: 4002}
+  m_Layer: 0
+  m_Name: Solid Boundaries and Obstacles
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!4 &4001
+Transform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 4000}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+--- !u!114 &4002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 4000}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 384756a1b2c3d4e5f60718293a4b5c6d, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  halfWidth: 8.5
+  halfDepth: 8.5
+  wallThickness: 0.5
+  wallHeight: 2.5
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -189,3 +220,4 @@ SceneRoots:
   - {fileID: 1001}
   - {fileID: 2001}
   - {fileID: 3001}
+  - {fileID: 4001}
