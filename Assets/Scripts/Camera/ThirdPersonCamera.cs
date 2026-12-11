@@ -127,7 +127,7 @@ public sealed class ThirdPersonCamera : MonoBehaviour
     private Quaternion GetDesiredRotation() => Quaternion.Euler(pitch, yaw, 0f);
     private Vector3 ResolveCollision(Vector3 pivot, Quaternion rotation, float desiredDistance)
     {
-        Vector3 direction = -rotation * Vector3.forward;
+        Vector3 direction = -(rotation * Vector3.forward);
         if (desiredDistance > firstPersonDistance + 0.01f && Physics.SphereCast(
                 pivot, collisionRadius, direction, out RaycastHit hit, desiredDistance,
                 collisionLayers, QueryTriggerInteraction.Ignore))
