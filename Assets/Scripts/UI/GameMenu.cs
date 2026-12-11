@@ -14,6 +14,7 @@ public sealed class GameMenu : MonoBehaviour
     private const string PlayerMovementTestScene = "PlayerMovementTest";
     private const string GridMovementTestScene = "GridMovementTest";
     private const string CameraFollowTestScene = "CameraFollowTest";
+    private const string CollisionBoundaryTestScene = "CollisionBoundaryTest";
     private Text settingsText;
     private Text volumeValue;
     private Text sensitivityValue;
@@ -83,7 +84,7 @@ public sealed class GameMenu : MonoBehaviour
         panelRect.anchorMax = new Vector2(0f, 1f);
         panelRect.pivot = new Vector2(0f, 1f);
         panelRect.anchoredPosition = new Vector2(32f, -32f);
-        panelRect.sizeDelta = new Vector2(340f, 608f);
+        panelRect.sizeDelta = new Vector2(340f, 674f);
 
         CreateLabel("Mindscape", panel.transform, new Vector2(24f, -24f), 30);
         CreateButton("Play Gameplay", panel.transform, new Vector2(24f, -82f), () => LoadScene(GameplayScene));
@@ -93,7 +94,8 @@ public sealed class GameMenu : MonoBehaviour
         CreateButton("Player Movement Test", panel.transform, new Vector2(24f, -346f), () => LoadScene(PlayerMovementTestScene));
         CreateButton("Grid Movement Test", panel.transform, new Vector2(24f, -412f), () => LoadScene(GridMovementTestScene));
         CreateButton("Camera Follow Test", panel.transform, new Vector2(24f, -478f), () => LoadScene(CameraFollowTestScene));
-        CreateButton("Settings", panel.transform, new Vector2(24f, -544f), ToggleSettings);
+        CreateButton("Collision Boundary Test", panel.transform, new Vector2(24f, -544f), () => LoadScene(CollisionBoundaryTestScene));
+        CreateButton("Settings", panel.transform, new Vector2(24f, -610f), ToggleSettings);
         CreateSettingsPanel(canvasObject.transform);
     }
 
