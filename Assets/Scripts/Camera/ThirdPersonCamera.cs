@@ -7,11 +7,19 @@ public sealed class ThirdPersonCamera : MonoBehaviour
 {
     [SerializeField] private Transform target;
     [SerializeField] private float targetHeight = 1.4f;
-    [SerializeField, Min(0.1f)] private float distance = 6f;
+    [SerializeField, Min(0.1f)] private float thirdPersonDistance = 6f;
+    [SerializeField, Min(0.01f)] private float firstPersonDistance = 0.08f;
     [SerializeField] private float pitch = 16f;
     [SerializeField] private float yaw;
     [SerializeField, Min(0.01f)] private float positionSmoothTime = 0.12f;
     [SerializeField, Min(0f)] private float rotationLerpSpeed = 14f;
+    [Header("Perspective Transition")]
+    [SerializeField] private float firstPersonTargetHeight = 0.55f;
+    [SerializeField, Min(0.01f)] private float transitionSmoothTime = 0.28f;
+    [Header("Camera Collision")]
+    [SerializeField, Min(0.01f)] private float collisionRadius = 0.22f;
+    [SerializeField, Min(0f)] private float collisionPadding = 0.08f;
+    [SerializeField] private LayerMask collisionLayers = ~0;
     [Header("Look Controls")]
     [SerializeField, Min(0.01f)] private float mouseSensitivity = 0.12f;
     [SerializeField, Min(1f)] private float controllerSensitivity = 150f;
@@ -20,9 +28,15 @@ public sealed class ThirdPersonCamera : MonoBehaviour
     [SerializeField] private bool invertVerticalLook;
 
     private Vector3 followVelocity;
+    private float distanceVelocity;
+    private float targetHeightVelocity;
+    private float activeDistance;
+    private float activeTargetHeight;
     private bool lookEnabled = true;
+    private bool firstPerson;
 
     public Transform Target => target;
+    public bool IsFirstPerson => firstPerson;
 
     private void Awake()
     {
@@ -45,6 +59,8 @@ public sealed class ThirdPersonCamera : MonoBehaviour
         if (Mathf.Approximately(yaw, 0f))
             yaw = target.eulerAngles.y;
 
+        activeDistance = thirdPersonDistance;
+        activeTargetHeight = targetHeight;
         SnapToTarget();
     }
 
@@ -66,16 +82,27 @@ public sealed class ThirdPersonCamera : MonoBehaviour
     public void SnapToTarget()
     {
         Quaternion rotation = GetDesiredRotation();
-        transform.SetPositionAndRotation(GetPivot() - rotation * Vector3.forward * distance, rotation);
+        Vector3 pivot = GetPivot();
+        transform.SetPositionAndRotation(ResolveCollision(pivot, rotation, activeDistance), rotation);
     }
 
     /// <summary>Allows a transition sequence to temporarily own the camera rotation.</summary>
     public void SetLookEnabled(bool enabled) => lookEnabled = enabled;
 
+    /// <summary>Smoothly zooms between the normal follow view and a close first-person view.</summary>
+    public void SetFirstPerson(bool enabled)
+    {
+        firstPerson = enabled;
+    }
+
     private void FollowTarget(float deltaTime)
     {
         Quaternion rotation = GetDesiredRotation();
-        Vector3 desiredPosition = GetPivot() - rotation * Vector3.forward * distance;
+        float desiredDistance = firstPerson ? firstPersonDistance : thirdPersonDistance;
+        float desiredHeight = firstPerson ? firstPersonTargetHeight : targetHeight;
+        activeDistance = Mathf.SmoothDamp(activeDistance, desiredDistance, ref distanceVelocity, transitionSmoothTime);
+        activeTargetHeight = Mathf.SmoothDamp(activeTargetHeight, desiredHeight, ref targetHeightVelocity, transitionSmoothTime);
+        Vector3 desiredPosition = ResolveCollision(GetPivot(), rotation, activeDistance);
         transform.position = Vector3.SmoothDamp(transform.position, desiredPosition, ref followVelocity, positionSmoothTime);
         transform.rotation = Quaternion.Slerp(transform.rotation, rotation, 1f - Mathf.Exp(-rotationLerpSpeed * deltaTime));
     }
@@ -98,5 +125,18 @@ public sealed class ThirdPersonCamera : MonoBehaviour
     }
 
     private Quaternion GetDesiredRotation() => Quaternion.Euler(pitch, yaw, 0f);
-    private Vector3 GetPivot() => target.position + Vector3.up * targetHeight;
+    private Vector3 ResolveCollision(Vector3 pivot, Quaternion rotation, float desiredDistance)
+    {
+        Vector3 direction = -rotation * Vector3.forward;
+        if (desiredDistance > firstPersonDistance + 0.01f && Physics.SphereCast(
+                pivot, collisionRadius, direction, out RaycastHit hit, desiredDistance,
+                collisionLayers, QueryTriggerInteraction.Ignore))
+        {
+            return pivot + direction * Mathf.Max(0.05f, hit.distance - collisionPadding);
+        }
+
+        return pivot + direction * desiredDistance;
+    }
+
+    private Vector3 GetPivot() => target.position + Vector3.up * activeTargetHeight;
 }
