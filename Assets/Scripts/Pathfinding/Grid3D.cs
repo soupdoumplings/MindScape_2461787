@@ -21,6 +21,7 @@ public class Grid3D : MonoBehaviour
 
     private GridNode[,,] grid;
     private readonly HashSet<Vector3Int> blockedLookup = new HashSet<Vector3Int>();
+    private Material gridMaterial;
 
     private void Awake()
     {
@@ -229,6 +230,7 @@ public class Grid3D : MonoBehaviour
                 cube.transform.SetParent(parent.transform, true);
 
                 Renderer renderer = cube.GetComponent<Renderer>();
+                renderer.sharedMaterial = GetGridMaterial();
                 MaterialPropertyBlock properties = new MaterialPropertyBlock();
                 Color color = isBlocked ? Color.red : Color.green;
                 properties.SetColor("_BaseColor", color);
@@ -238,6 +240,25 @@ public class Grid3D : MonoBehaviour
         }
 
         Debug.Log("Grid visuals created!");
+    }
+
+    private Material GetGridMaterial()
+    {
+        if (gridMaterial != null)
+            return gridMaterial;
+
+        Shader shader = Shader.Find("Universal Render Pipeline/Lit");
+        if (shader == null)
+            shader = Shader.Find("Standard");
+
+        gridMaterial = new Material(shader);
+        return gridMaterial;
+    }
+
+    private void OnDestroy()
+    {
+        if (gridMaterial != null)
+            Destroy(gridMaterial);
     }
 
     private void OnDrawGizmos()
