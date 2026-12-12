@@ -5,7 +5,6 @@ GameObject:
   m_ObjectHideFlags: 0
   m_Component:
   - component: {fileID: 1001}
-  - component: {fileID: 1002}
   - component: {fileID: 1003}
   m_Layer: 0
   m_Name: Main Menu Systems
@@ -20,15 +19,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
---- !u!114 &1002
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_GameObject: {fileID: 1000}
-  m_Enabled: 1
-  m_Script: {fileID: 11500000, guid: 4307c2bd4f7244e69c1b3e9bb1d0a6ce, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
-  startupScene: MainMenu
 --- !u!114 &1003
 MonoBehaviour:
   m_ObjectHideFlags: 0

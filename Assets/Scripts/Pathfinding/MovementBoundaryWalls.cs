@@ -8,6 +8,8 @@ public sealed class MovementBoundaryWalls : MonoBehaviour
     [SerializeField, Min(0.1f)] private float wallThickness = 0.5f;
     [SerializeField, Min(0.1f)] private float wallHeight = 2.5f;
 
+    private Material wallMaterial;
+
     private void Awake()
     {
         CreateBox("North Boundary", new Vector3(0f, wallHeight * 0.5f, halfDepth), new Vector3(halfWidth * 2f + wallThickness, wallHeight, wallThickness), new Color(0.16f, 0.4f, 0.85f));
@@ -28,9 +30,29 @@ public sealed class MovementBoundaryWalls : MonoBehaviour
         box.transform.localScale = scale;
 
         Renderer renderer = box.GetComponent<Renderer>();
+        renderer.sharedMaterial = GetWallMaterial();
         MaterialPropertyBlock properties = new MaterialPropertyBlock();
         properties.SetColor("_BaseColor", color);
         properties.SetColor("_Color", color);
         renderer.SetPropertyBlock(properties);
+    }
+
+    private Material GetWallMaterial()
+    {
+        if (wallMaterial != null)
+            return wallMaterial;
+
+        Shader shader = Shader.Find("Universal Render Pipeline/Lit");
+        if (shader == null)
+            shader = Shader.Find("Standard");
+
+        wallMaterial = new Material(shader);
+        return wallMaterial;
+    }
+
+    private void OnDestroy()
+    {
+        if (wallMaterial != null)
+            Destroy(wallMaterial);
     }
 }
