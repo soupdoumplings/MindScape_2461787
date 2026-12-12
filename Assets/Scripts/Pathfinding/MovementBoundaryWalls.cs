@@ -12,6 +12,9 @@ public sealed class MovementBoundaryWalls : MonoBehaviour
 
     private void Awake()
     {
+        ApplyMaterialToSceneObject("Boundary Test Floor", new Color(0.11f, 0.15f, 0.21f));
+        ApplyMaterialToSceneObject("Boundary Test Player", new Color(0.1f, 0.55f, 0.95f));
+
         CreateBox("North Boundary", new Vector3(0f, wallHeight * 0.5f, halfDepth), new Vector3(halfWidth * 2f + wallThickness, wallHeight, wallThickness), new Color(0.16f, 0.4f, 0.85f));
         CreateBox("South Boundary", new Vector3(0f, wallHeight * 0.5f, -halfDepth), new Vector3(halfWidth * 2f + wallThickness, wallHeight, wallThickness), new Color(0.16f, 0.4f, 0.85f));
         CreateBox("East Boundary", new Vector3(halfWidth, wallHeight * 0.5f, 0f), new Vector3(wallThickness, wallHeight, halfDepth * 2f + wallThickness), new Color(0.16f, 0.4f, 0.85f));
@@ -30,6 +33,20 @@ public sealed class MovementBoundaryWalls : MonoBehaviour
         box.transform.localScale = scale;
 
         Renderer renderer = box.GetComponent<Renderer>();
+        renderer.sharedMaterial = GetWallMaterial();
+        MaterialPropertyBlock properties = new MaterialPropertyBlock();
+        properties.SetColor("_BaseColor", color);
+        properties.SetColor("_Color", color);
+        renderer.SetPropertyBlock(properties);
+    }
+
+    private void ApplyMaterialToSceneObject(string objectName, Color color)
+    {
+        GameObject sceneObject = GameObject.Find(objectName);
+        Renderer renderer = sceneObject != null ? sceneObject.GetComponent<Renderer>() : null;
+        if (renderer == null)
+            return;
+
         renderer.sharedMaterial = GetWallMaterial();
         MaterialPropertyBlock properties = new MaterialPropertyBlock();
         properties.SetColor("_BaseColor", color);
