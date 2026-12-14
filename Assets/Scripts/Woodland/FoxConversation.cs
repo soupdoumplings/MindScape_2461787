@@ -65,8 +65,12 @@ public sealed class FoxConversation : MonoBehaviour
 
     void OnGUI()
     {
-        float width = Mathf.Min(550, Screen.width - 24);
-        GUILayout.BeginArea(new Rect((Screen.width - width) / 2, Screen.height - 92, width, 86), GUI.skin.box);
+        float scale = Mathf.Clamp(Screen.height / 800f, 1, 2);
+        Matrix4x4 previous = GUI.matrix;
+        GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1));
+        float screenWidth = Screen.width / scale;
+        float width = Mathf.Min(550, screenWidth - 16);
+        GUILayout.BeginArea(new Rect((screenWidth - width) / 2, Screen.height / scale - 110, width, 102), GUI.skin.box);
         if (Talking)
         {
             GUILayout.Label("Rook   ·   " + (line + 1) + "/" + lines.Length);
@@ -77,5 +81,6 @@ public sealed class FoxConversation : MonoBehaviour
         else GUILayout.Label("Walk up to Rook    WASD / Left stick / D-pad");
         if (!Talking) GUILayout.Label("Look around    Right mouse drag / Right stick");
         GUILayout.EndArea();
+        GUI.matrix = previous;
     }
 }

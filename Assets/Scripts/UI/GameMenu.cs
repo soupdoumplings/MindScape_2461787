@@ -84,7 +84,7 @@ public sealed class GameMenu : MonoBehaviour
         panelRect.anchorMax = new Vector2(0f, 1f);
         panelRect.pivot = new Vector2(0f, 1f);
         panelRect.anchoredPosition = new Vector2(32f, -32f);
-        panelRect.sizeDelta = new Vector2(340f, 674f);
+        panelRect.sizeDelta = new Vector2(340f, 740f);
 
         CreateLabel("Mindscape", panel.transform, new Vector2(24f, -24f), 30);
         CreateButton("Play Gameplay", panel.transform, new Vector2(24f, -82f), () => LoadScene(GameplayScene));
@@ -95,7 +95,8 @@ public sealed class GameMenu : MonoBehaviour
         CreateButton("Grid Movement Test", panel.transform, new Vector2(24f, -412f), () => LoadScene(GridMovementTestScene));
         CreateButton("Camera Follow Test", panel.transform, new Vector2(24f, -478f), () => LoadScene(CameraFollowTestScene));
         CreateButton("Collision Boundary Test", panel.transform, new Vector2(24f, -544f), () => LoadScene(CollisionBoundaryTestScene));
-        CreateButton("Settings", panel.transform, new Vector2(24f, -610f), ToggleSettings);
+        CreateButton("Meet Rook", panel.transform, new Vector2(24f, -610f), () => LoadScene("WoodlandMeeting"));
+        CreateButton("Settings", panel.transform, new Vector2(24f, -676f), ToggleSettings);
         CreateSettingsPanel(canvasObject.transform);
     }
 
