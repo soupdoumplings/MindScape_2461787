@@ -13,7 +13,7 @@ Rook patrols the clearing. Approach him to make him turn toward Pip. Read at you
 
 ## Integration
 
-Pip is a small spaniel kid who collects smooth stones. Rook is the fox in tinted glasses. Their visual prefabs live in `Assets/Art/Woodland`. Each has a forward-facing (+Z) rig with its origin at the feet. The scene supplies the physics bodies and movement components. To reuse a character, parent its prefab to a moving actor at local position zero.
+Pip is a small spaniel kid who collects smooth stones. Rook is the taller fox with a raised brow, a mint bow tie and a brass lapel pin. Their visual prefabs live in `Assets/Art/Woodland`. Each has a forward-facing (+Z) rig with its origin at the feet. The scene supplies the physics bodies and movement components. To reuse a character, parent its prefab to a moving actor at local position zero.
 
 Both rigs measure horizontal travel and blend a small idle breathing motion into a walking cycle. Tune **Stride Length** on **Woodland Gait** or change individual parts and shared materials in Prefab Mode. The animation is procedural and has no root motion.
 
