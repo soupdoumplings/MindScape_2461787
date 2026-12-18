@@ -237,7 +237,7 @@ public sealed class GameMenu : MonoBehaviour
 
     private static void LoadScene(string sceneName)
     {
-        if (GameManager.Instance == null || !GameManager.Instance.LoadScene(sceneName))
+        if (!GameManager.ForMenuNavigation().LoadScene(sceneName))
             Debug.LogError($"The menu could not open '{sceneName}'.");
     }
 }

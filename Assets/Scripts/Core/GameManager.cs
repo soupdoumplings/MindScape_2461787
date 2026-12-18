@@ -19,6 +19,16 @@ public sealed class GameManager : MonoBehaviour
 
     public string StartupScene => startupScene;
 
+    public static GameManager ForMenuNavigation()
+    {
+        if (Instance != null)
+            return Instance;
+
+        var manager = new GameObject("Game Manager").AddComponent<GameManager>();
+        manager.startupScene = null;
+        return manager;
+    }
+
     public event Action<string> SceneLoadStarted;
     public event Action<string> SceneLoadCompleted;
     public event Action<string, string> SceneLoadFailed;
