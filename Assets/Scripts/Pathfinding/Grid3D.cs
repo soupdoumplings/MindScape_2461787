@@ -15,12 +15,14 @@ public class Grid3D : MonoBehaviour
 
     [Header("Visual Settings")]
     [SerializeField] private float cubeHeight = 0.1f;
+    [SerializeField] private bool renderCellMeshes = true;
 
     [SerializeField] private bool showGridGizmos = true;
     [SerializeField] private bool showCoordinates = true;
 
     private GridNode[,,] grid;
     private readonly HashSet<Vector3Int> blockedLookup = new HashSet<Vector3Int>();
+    private Material gridMaterial;
 
     private void Awake()
     {
@@ -29,7 +31,8 @@ public class Grid3D : MonoBehaviour
 
     private void Start()
     {
-        CreateGridVisuals();
+        if (renderCellMeshes)
+            CreateGridVisuals();
     }
 
     public Vector3Int GridSize => new Vector3Int(width, height, depth);
@@ -37,6 +40,15 @@ public class Grid3D : MonoBehaviour
     public int CellCount => width * height * depth;
     public int BlockedCellCount => blockedLookup.Count;
     public event System.Action<Vector3Int, bool> WalkabilityChanged;
+
+    public int Revision { get; private set; }
+    public event System.Action ConnectivityChanged;
+
+    private void NotifyChange()
+    {
+        Revision++;
+        ConnectivityChanged?.Invoke();
+    }
 
     /// <summary>Controls the development-only cell outlines and coordinate labels.</summary>
     public void SetDevelopmentViewEnabled(bool enabled)
@@ -49,7 +61,7 @@ public class Grid3D : MonoBehaviour
     public void SetWalkable(Vector3Int position, bool walkable)
     {
         GridNode node = GetNode(position);
-        if (node == null)
+        if (node == null || node.IsWalkable == walkable)
             return;
 
         node.IsWalkable = walkable;
@@ -59,7 +71,12 @@ public class Grid3D : MonoBehaviour
             blockedLookup.Add(position);
 
         blockedCells = new List<Vector3Int>(blockedLookup).ToArray();
-        CreateGridVisuals();
+        if (renderCellMeshes && position.y == 0)
+        {
+            Transform tile = transform.Find($"GridVisuals/Cell_{position.x}_{position.z}");
+            if (tile != null) StyleTile(tile, !walkable);
+        }
+        NotifyChange();
         WalkabilityChanged?.Invoke(position, walkable);
     }
 
@@ -157,6 +174,7 @@ public class Grid3D : MonoBehaviour
             }
         }
 
+        NotifyChange();
         Debug.Log($"Grid created: {CellCount} cells, {BlockedCellCount} blocked.");
     }
 
@@ -220,24 +238,45 @@ public class Grid3D : MonoBehaviour
 
                 bool isBlocked = IsBlocked(new Vector3Int(x, 0, z));
 
-                cube.transform.localScale = new Vector3(
-                    cellSize * 0.95f,
-                    isBlocked ? Mathf.Max(cubeHeight, 0.8f) : cubeHeight,
-                    cellSize * 0.95f
-                );
-
                 cube.transform.SetParent(parent.transform, true);
-
-                Renderer renderer = cube.GetComponent<Renderer>();
-                MaterialPropertyBlock properties = new MaterialPropertyBlock();
-                Color color = isBlocked ? Color.red : Color.green;
-                properties.SetColor("_BaseColor", color);
-                properties.SetColor("_Color", color);
-                renderer.SetPropertyBlock(properties);
+                StyleTile(cube.transform, isBlocked);
             }
         }
+    }
 
-        Debug.Log("Grid visuals created!");
+    private void StyleTile(Transform tile, bool blocked)
+    {
+        float h = blocked ? Mathf.Max(cubeHeight, 0.8f) : cubeHeight;
+        tile.localScale = new Vector3(cellSize * 0.95f, h, cellSize * 0.95f);
+        var pos = tile.localPosition;
+        pos.y = h / 2;
+        tile.localPosition = pos;
+        Renderer renderer = tile.GetComponent<Renderer>();
+        renderer.sharedMaterial = GetGridMaterial();
+        var properties = new MaterialPropertyBlock();
+        Color color = blocked ? Color.red : Color.green;
+        properties.SetColor("_BaseColor", color);
+        properties.SetColor("_Color", color);
+        renderer.SetPropertyBlock(properties);
+    }
+
+    private Material GetGridMaterial()
+    {
+        if (gridMaterial != null)
+            return gridMaterial;
+
+        Shader shader = Shader.Find("Universal Render Pipeline/Lit");
+        if (shader == null)
+            shader = Shader.Find("Standard");
+
+        gridMaterial = new Material(shader);
+        return gridMaterial;
+    }
+
+    private void OnDestroy()
+    {
+        if (gridMaterial != null)
+            Destroy(gridMaterial);
     }
 
     private void OnDrawGizmos()
