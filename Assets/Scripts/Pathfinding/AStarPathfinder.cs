@@ -12,10 +12,33 @@ public class AStarPathfinder : MonoBehaviour
     private Grid3D grid;
     private readonly List<GridNode> path = new List<GridNode>();
 
+
+    private void OnEnable()
+    {
+        if (grid != null) Subscribe();
+    }
+
+    private void OnDisable()
+    {
+        if (grid == null) return;
+        grid.LinksChanged -= FindPath;
+        grid.WalkabilityChanged -= CellChanged;
+    }
+
+    private void CellChanged(Vector3Int cell, bool walkable) => FindPath();
+
+    private void Subscribe()
+    {
+        if (grid == null) return;
+        grid.LinksChanged += FindPath;
+        grid.WalkabilityChanged += CellChanged;
+        FindPath();
+    }
+
     private void Start()
     {
         grid = GetComponent<Grid3D>();
-        FindPath();
+        Subscribe();
     }
 
     private void Update()
@@ -48,8 +71,7 @@ public class AStarPathfinder : MonoBehaviour
             return;
 
         grid.SetWalkable(cell, !node.IsWalkable);
-        Debug.Log($"Cell {cell} is now {(node.IsWalkable ? "walkable" : "blocked")}. Recalculating path.");
-        FindPath();
+        Debug.Log($"Cell {cell} is now {(node.IsWalkable ? "walkable" : "blocked")}. Path refreshed.");
     }
 
     public void FindPath()
@@ -124,7 +146,7 @@ public class AStarPathfinder : MonoBehaviour
         {
             Vector3Int position = node.GridPosition + new Vector3Int(directions[i, 0], 0, directions[i, 1]);
             GridNode neighbour = grid.GetNode(position);
-            if (neighbour != null)
+            if (neighbour != null && grid.CanStep(node.GridPosition, neighbour.GridPosition))
                 yield return neighbour;
         }
     }
