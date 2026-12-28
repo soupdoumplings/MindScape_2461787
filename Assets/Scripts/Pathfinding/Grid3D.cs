@@ -88,6 +88,40 @@ public class Grid3D : MonoBehaviour
         return grid[position.x, position.y, position.z];
     }
 
+    // Store both directions so checking an edge needs just one lookup.
+    private readonly HashSet<(Vector3Int, Vector3Int)> closed = new();
+    public event System.Action LinksChanged;
+
+    public bool SetConnection(Vector3Int a, Vector3Int b, bool open)
+    {
+        if (GetNode(a) == null || GetNode(b) == null || (a - b).sqrMagnitude != 1)
+            return false;
+        if (open)
+        {
+            if (!closed.Remove((a,b))) return false;
+            closed.Remove((b,a));
+        }
+        else
+        {
+            if (!closed.Add((a,b))) return false;
+            closed.Add((b,a));
+        }
+        LinksChanged?.Invoke();
+        return true;
+    }
+
+    public bool CanStep(Vector3Int a, Vector3Int b)
+    {
+        if (!IsWalkable(a) || !IsWalkable(b)) return false;
+        Vector3Int delta = b - a;
+        if (delta.sqrMagnitude == 1) return !closed.Contains((a,b));
+        // Both ways around a diagonal must be clear, including their gates.
+        if (delta.y != 0 || delta.sqrMagnitude != 2) return false;
+        Vector3Int x = a + Vector3Int.right * delta.x;
+        Vector3Int z = a + Vector3Int.forward * delta.z;
+        return CanStep(a,x) && CanStep(x,b) && CanStep(a,z) && CanStep(z,b);
+    }
+
     /// <summary>Returns the face-sharing neighbours of a cell that are inside this grid.</summary>
     public List<GridNode> GetNeighbours(Vector3Int position)
     {
@@ -102,7 +136,7 @@ public class Grid3D : MonoBehaviour
         foreach (Vector3Int direction in directions)
         {
             GridNode neighbour = GetNode(position + direction);
-            if (neighbour != null)
+            if (neighbour != null && !closed.Contains((position, neighbour.GridPosition)))
                 neighbours.Add(neighbour);
         }
 
@@ -148,6 +182,7 @@ public class Grid3D : MonoBehaviour
     public void CreateGrid()
     {
         RebuildBlockedLookup();
+        closed.Clear();
         grid = new GridNode[width, height, depth];
 
         for (int x = 0; x < width; x++)
@@ -176,6 +211,7 @@ public class Grid3D : MonoBehaviour
 
         NotifyChange();
         Debug.Log($"Grid created: {CellCount} cells, {BlockedCellCount} blocked.");
+        LinksChanged?.Invoke();
     }
 
     private bool IsBlocked(Vector3Int position)

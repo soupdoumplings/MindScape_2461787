@@ -24,10 +24,36 @@ public class BlueBallAI : MonoBehaviour
         body.freezeRotation = true;
     }
 
+
+    private void OnEnable()
+    {
+        if (grid != null) Subscribe();
+    }
+
+    private void OnDisable()
+    {
+        if (grid == null) return;
+        grid.LinksChanged -= Invalidate;
+        grid.WalkabilityChanged -= CellChanged;
+    }
+
+    private void CellChanged(Vector3Int cell, bool walkable) => Invalidate();
+
+    private void Subscribe()
+    {
+        if (grid == null) return;
+        grid.LinksChanged += Invalidate;
+        grid.WalkabilityChanged += CellChanged;
+        Invalidate();
+    }
+
+    private void Invalidate() => nextReplanTime = 0f;
+
     private void Start()
     {
         player = FindFirstObjectByType<PlayerMotionReader>();
         grid = FindFirstObjectByType<Grid3D>();
+        Subscribe();
     }
 
     private void FixedUpdate()
@@ -118,7 +144,7 @@ public class BlueBallAI : MonoBehaviour
         foreach (Vector3Int direction in directions)
         {
             GridNode neighbour = grid.GetNode(node.GridPosition + direction);
-            if (neighbour != null)
+            if (neighbour != null && grid.CanStep(node.GridPosition, neighbour.GridPosition))
                 yield return neighbour;
         }
     }
