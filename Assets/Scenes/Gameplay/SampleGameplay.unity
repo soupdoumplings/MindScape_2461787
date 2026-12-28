@@ -451,6 +451,7 @@ GameObject:
   - component: {fileID: 900000002}
   - component: {fileID: 900000003}
   - component: {fileID: 900000004}
+  - component: {fileID: 900000005}
   m_Layer: 0
   m_Name: Dynamic AStar Grid Demo
   m_TagString: Untagged
@@ -553,6 +554,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   firstPersonPlayerPrefab: {fileID: 8616685848737228372, guid: c5efc39a8aaf6e64ea40e9ad573e9b47, type: 3}
+--- !u!114 &900000005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 900000000}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: c814158733db4f5eb5106a38625a4290, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

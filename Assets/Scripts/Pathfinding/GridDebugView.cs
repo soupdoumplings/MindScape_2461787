@@ -20,12 +20,17 @@ public sealed class GridDebugView : MonoBehaviour
         grid.SetDevelopmentViewEnabled(isVisible);
     }
 
+    public void SetVisible(bool visible)
+    {
+        isVisible = visible;
+        grid.SetDevelopmentViewEnabled(visible);
+    }
+
     private void Update()
     {
         if (Keyboard.current != null && Keyboard.current[toggleKey].wasPressedThisFrame)
         {
-            isVisible = !isVisible;
-            grid.SetDevelopmentViewEnabled(isVisible);
+            SetVisible(!isVisible);
         }
 
         UpdateSelectedCell();
