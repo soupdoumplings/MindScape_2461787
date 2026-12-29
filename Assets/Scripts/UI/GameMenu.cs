@@ -74,7 +74,7 @@ public sealed class GameMenu : MonoBehaviour
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         scaler.referenceResolution = new Vector2(1920f, 1080f);
         scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
-        scaler.matchWidthOrHeight = 0.5f;
+        scaler.matchWidthOrHeight = 1f;
 
         GameObject panel = CreateElement("Panel", canvasObject.transform);
         Image panelImage = panel.AddComponent<Image>();
@@ -84,7 +84,7 @@ public sealed class GameMenu : MonoBehaviour
         panelRect.anchorMax = new Vector2(0f, 1f);
         panelRect.pivot = new Vector2(0f, 1f);
         panelRect.anchoredPosition = new Vector2(32f, -32f);
-        panelRect.sizeDelta = new Vector2(340f, 872f);
+        panelRect.sizeDelta = new Vector2(340f, 938f);
 
         CreateLabel("Kalpana", panel.transform, new Vector2(24f, -24f), 30);
         CreateButton("Play Gameplay", panel.transform, new Vector2(24f, -82f), () => LoadScene(GameplayScene));
@@ -99,6 +99,7 @@ public sealed class GameMenu : MonoBehaviour
         CreateButton("Settings", panel.transform, new Vector2(24f, -676f), ToggleSettings);
         CreateButton("NPC Navigation Test", panel.transform, new Vector2(24f, -742f), () => LoadScene("NpcNavigationTest"));
         CreateButton("Pip's Birthday", panel.transform, new Vector2(24f, -808f), () => LoadScene("WorldShiftTest"));
+        CreateButton("Pip's Classroom", panel.transform, new Vector2(24f, -874f), () => LoadScene("SchoolClassroom"));
         CreateSettingsPanel(canvasObject.transform);
     }
 
