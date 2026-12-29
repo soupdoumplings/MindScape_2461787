@@ -1,0 +1,88 @@
+Kalpana | Pip's Birthday
+
+Mum
+Body adapted from Free 018 Kana Talk by ddd
+https://sketchfab.com/3d-models/free-018-kana-talk-0cb49eca498e4ce1b44d271a98d07148
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Removed the original head and textures. Added a blank sculpt, hair, apron details, a new skeleton, motion and a silhouette shader. The purple ink is applied in Unity.
+
+Pip's hand
+Rigged hand by Elena FF
+https://sketchfab.com/3d-models/rigged-hand-eae97cc2a742413cb5338ab942b12c1e
+The adapted hands and skin texture are available under CC BY-SA 4.0
+https://creativecommons.org/licenses/by-sa/4.0/
+Cropped, resized and posed the mesh around a stone. Reshaped the palm, thumb and fingers. The art pack includes a mirrored left variant. This licence covers Palm.glb, PalmLeft.glb, Palm.fbx and PalmSkin.jpg.
+
+Shivapuri ridge
+Contains modified Copernicus Sentinel data 2024.
+Terrain Tiles by Mapzen. SRTM data courtesy of the U.S. Geological Survey. GMTED2010 data courtesy of the U.S. Geological Survey.
+https://registry.opendata.aws/terrain-tiles/
+https://cds.climate.copernicus.eu/licences/ec-sentinel
+
+JACOB
+
+Jacob - Game Ready OC v1.00 by jupifox
+https://jupifox.itch.io/jacob-game-ready-character
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+The Jacob folder contains the artist's Blender and FBX files, textures
+and original License.txt. Guide.glb uses a sampled idle pose with
+a new rig, travel satchel, earring and compass brooch. The clothing
+was recoloured and the sword, shoulder armour and outline removed.
+BirthdayActor animates the new rig in Unity.
+
+RIVERBOAT
+
+Riverboat.glb adapts Stylized Boat 3D Model by Youssif_RT
+https://poly.pizza/m/dgCp1zdYE4
+Creative Commons Attribution 3.0 Unported
+https://creativecommons.org/licenses/by/3.0/
+
+Kalpana's version reduces the mesh from 590,780 to 7,252 triangles.
+It separates 19 parts and uses new materials in teal, indigo and gold.
+
+
+PUBLIC DOMAIN ASSETS
+
+The following models use the CC0 1.0 Universal dedication.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Wooden Lantern.glb
+Lantern, distributed by the Khronos Group in glTF Sample Assets.
+Original model by sbtron for Microsoft (2017). The collection also
+credits Frank Galligan (2018) for the Draco variant. The included file
+is the standard binary GLB with a new filename.
+https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Lantern
+
+Stylized Nature MegaKit by Quaternius
+https://quaternius.com/packs/stylizednaturemegakit.html
+GLB distribution
+https://github.com/Papyszoo/CC0-Public-Domain-Models/tree/main/packs/quaternius-stylized-nature-megakit
+
+Kalpana filename          Source filename
+Golden Bells.glb          flower_4_group.glb
+Leaning Maple.glb         twisted_tree_1.glb
+Moss Bank.glb             rock_medium_1.glb
+River Fern.glb            fern_1.glb
+Stepping Stones.glb       rock_path_round_thin.glb
+Wind Bent Sapling.glb     common_tree_4.glb
+
+
+Kenney supplied the child's shadow model and fantasy cake under CC0
+https://kenney.nl/assets/mini-characters
+https://kenney-assets.itch.io/food-kit
+
+Poly Haven textures and props under CC0
+https://polyhaven.com/license
+https://polyhaven.com/a/fine_grained_wood
+https://polyhaven.com/a/rough_plaster_03
+https://polyhaven.com/a/dark_planks
+https://polyhaven.com/a/dining_table
+https://polyhaven.com/a/painted_wooden_chair_01
+https://polyhaven.com/a/brass_pot_01
+https://polyhaven.com/a/strawberry_chocolate_cake
+https://polyhaven.com/a/vintage_electric_kettle
+https://polyhaven.com/a/modern_ceiling_lamp_01
+https://polyhaven.com/a/wall_clock
+https://polyhaven.com/a/brass_diya_lantern
