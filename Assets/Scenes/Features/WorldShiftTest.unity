@@ -1,0 +1,148 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1000
+GameObject:
+  m_ObjectHideFlags: 0
+  m_Component:
+  - component: {fileID: 1001}
+  - component: {fileID: 1002}
+  - component: {fileID: 1003}
+  - component: {fileID: 1004}
+  m_Layer: 0
+  m_Name: Birthday | Shared board
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!4 &1001
+Transform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 1000}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.5, y: -0.5, z: -0.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+--- !u!114 &1002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 1000}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: c7397f2bb3ae5ba40aa5f31381d8f8c3, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  width: 7
+  height: 1
+  depth: 7
+  cellSize: 1
+  blockedCells:
+  - {x: 0, y: 0, z: 4}
+  - {x: 1, y: 0, z: 4}
+  - {x: 2, y: 0, z: 4}
+  - {x: 4, y: 0, z: 4}
+  - {x: 5, y: 0, z: 4}
+  - {x: 6, y: 0, z: 4}
+  - {x: 1, y: 0, z: 2}
+  renderCellMeshes: 0
+  showGridGizmos: 0
+  showCoordinates: 0
+--- !u!114 &1003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 1000}
+  m_Enabled: 0
+  m_Script: {fileID: 11500000, guid: a3b4c5d6e7f8091029384756a1b2c3d4, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  startCell: {x: 0, y: 0, z: 0}
+  targetCell: {x: 4, y: 0, z: 1}
+  allowDiagonalMovement: 0
+  selectionCamera: {fileID: 2002}
+  orthogonalCost: 10
+  diagonalCost: 14
+--- !u!114 &1004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 1000}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 45d27007381043aa82b890b57e80cb22, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  pipPrefab: {fileID: 2227260863563999261, guid: cc3381b63ab9cd04bb42384800e96963, type: 3}
+  sceneCamera: {fileID: 2002}
+  pip: {fileID: 3002}
+--- !u!1 &3000
+GameObject:
+  m_ObjectHideFlags: 0
+  m_Component:
+  - component: {fileID: 3001}
+  - component: {fileID: 3002}
+  m_Layer: 0
+  m_Name: Pip
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!4 &3001
+Transform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3000}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 3, y: 0, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+--- !u!114 &3002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3000}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 80910293a4b5c6d7e8f9012a3b4c5d6e, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  grid: {fileID: 1002}
+  initialCell: {x: 3, y: 0, z: 1}
+  secondsPerCell: 0.23
+  controllerThreshold: 0.55
+--- !u!1 &2000
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2001}
+  - component: {fileID: 2002}
+  - component: {fileID: 2003}
+  m_Layer: 0
+  m_Name: Main Camera
+  m_TagString: MainCamera
+  m_IsActive: 1
+--- !u!4 &2001
+Transform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 2000}
+  m_LocalRotation: {x: -0.02968, y: -0.13701, z: -0.00411, w: 0.99012}
+  m_LocalPosition: {x: 3, y: 1.1, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+--- !u!20 &2002
+Camera:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 2000}
+  m_Enabled: 1
+  m_ClearFlags: 2
+  m_BackGroundColor: {r: 0.12, g: 0.18, b: 0.25, a: 1}
+  near clip plane: 0.03
+  far clip plane: 1000
+  field of view: 64
+  orthographic: 0
+  orthographic size: 5
+  m_Depth: -1
+--- !u!81 &2003
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 2000}
+  m_Enabled: 1
+--- !u!1660057539 &9223372036854775807
+SceneRoots:
+  m_ObjectHideFlags: 0
+  m_Roots:
+  - {fileID: 1001}
+  - {fileID: 2001}
+  - {fileID: 3001}
